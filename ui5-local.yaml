@@ -28,4 +28,27 @@ server:
     - name: fiori-tools-proxy
       afterMiddleware: compression
       configuration:
-        ignoreCertError: false # If set to true, certificate errors will be ignored. E.g. self-signed certificates will be accepted
+        ignoreCertError: false
+        backend:
+          - url: https://my420072-api.s4hana.cloud.sap/sap/opu/odata/sap/
+            authenticationType: BasicAuthentication
+            destination: ReportDest
+            path: /API_OPLACCTGDOCITEMCUBE_SRV
+          - url: https://my420072-api.s4hana.cloud.sap/sap/opu/odata4/sap/
+            authenticationType: BasicAuthentication
+            destination: oDatav4_Dest
+            path: /api_purchaseorder_2
+    - name: sap-fe-mockserver
+      beforeMiddleware: csp
+      configuration:
+        mountPath: /
+        services:
+          - urlPath: /API_OPLACCTGDOCITEMCUBE_SRV
+            metadataPath: ./webapp/localService/mainService/metadata.xml
+            mockdataPath: ./webapp/localService/mainService/data
+            generateMockData: true
+          - urlPath: /api_purchaseorder_2/srvd_a2x/sap/purchaseorder/0001
+            metadataPath: ./webapp/localService/purchaseorder/metadata.xml
+            mockdataPath: ./webapp/localService/purchaseorder/data
+            generateMockData: true
+        annotations: []

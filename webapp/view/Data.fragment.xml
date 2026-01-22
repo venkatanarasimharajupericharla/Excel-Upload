@@ -1,31 +1,40 @@
-<core:FragmentDefinition xmlns="sap.m"
+<core:FragmentDefinition xmlns:m="sap.m"
     xmlns:core="sap.ui.core"
     xmlns:form="sap.ui.layout.form"
     xmlns:layout="sap.ui.layout">
 
     <!-- Main container with responsive layout -->
-    <VBox>
-        <!-- List View -->
+    <!-- <VBox>
+        
         <List id="excelList" mode="MultiSelect" items="{/excelData}" growing="true"  growingScrollToLoad="true" growingThreshold="50" visible="{= !${/selectedItem}}">
             <StandardListItem title="{parts: [{path: '/columns/0/header'}, {path: 'col0'}], formatter: '.formatTitle'}" description="{parts: [{path: '/columns/1/header'}, {path: 'col1'}], formatter: '.formatTitle'}" info="{parts: [{path: '/columns/2/header'}, {path: 'col2'}], formatter: '.formatTitle'}" type="Active" press=".onRowItemPress"/>
         </List>
 
-        <!-- Detail View -->
+        
         <VBox visible="{= !!${/selectedItem}}" class="sapUiMediumMargin">
-            <!-- Back Button -->
+           
             <HBox class="sapUiSmallMarginBottom">
                 <Button icon="sap-icon://nav-back" text="Back to List" press=".onBackToList" type="Emphasized"/>
             </HBox>
 
-            <!-- Detail Content -->
+            
             <Panel headerText="Record Details" class="sapUiResponsiveMargin">
                 <content>
                     <form:SimpleForm id="detailForm" editable="false" layout="ResponsiveGridLayout" columnsM="1" columnsL="2">
-                        <!-- Content will be added dynamically in controller -->
                     </form:SimpleForm>
                 </content>
             </Panel>
         </VBox>
-    </VBox>
+    </VBox> -->
+
+    <m:VBox>
+     <m:Toolbar>
+        <m:Title text="Results Table" level="H2" />
+        <m:ToolbarSpacer />
+        <m:Button text="Export" icon="sap-icon://excel-attachment" press=".onExport" type="Emphasized" />
+    </m:Toolbar>
+    <m:Table id="resultTable" inset="false" />
+
+    </m:VBox>
 
 </core:FragmentDefinition>

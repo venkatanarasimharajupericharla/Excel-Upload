@@ -3,6 +3,20 @@
   "authenticationMethod": "route",
   "routes": [
     {
+      "source": "^/ai_api/(.*)$",
+      "target": "/$1",
+      "authenticationType": "none",
+      "destination": "ReportDest",
+      "csrfProtection": false
+    },
+    {
+      "source": "^/ai_api1/(.*)$",
+      "target": "/$1",
+      "authenticationType": "none",
+      "destination": "oDatav4_Dest",
+      "csrfProtection": false
+    },
+    {
       "source": "^/resources/(.*)$",
       "target": "/resources/$1",
       "authenticationType": "none",

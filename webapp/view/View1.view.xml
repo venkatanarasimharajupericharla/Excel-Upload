@@ -1,5 +1,4 @@
-<mvc:View
-    xmlns:mvc="sap.ui.core.mvc"
+<mvc:View xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.uxap"
     xmlns:layout="sap.ui.layout"
     xmlns:form="sap.ui.layout.form"
@@ -7,102 +6,55 @@
     xmlns:core="sap.ui.core"
     xmlns:ui="sap.ui.table"
     xmlns:uirm="sap.ui.table.rowmodes"
-    xmlns:unified="sap.ui.unified"
-    controllerName="com.stef.excelupload.excelupload.controller.View1"
-    height="100%"
->
-    <m:Page
-        showHeader="false"
-        enableScrolling="true"
-        showNavButton="false"
-       
-    >
+    xmlns:unified="sap.ui.unified" controllerName="com.stef.excelupload.excelupload.controller.View1" height="100%">
+    <m:Page showHeader="false" enableScrolling="true" showNavButton="false">
+        <!-- <m:Button text="buton" press="onclick"></m:Button> -->
         <m:content>
-            <ObjectPageLayout
-                id="ObjectPageLayout"
-                  showTitleInHeaderContent="false"
-        preserveHeaderStateOnScroll="true"
-        
-        alwaysShowContentHeader="true"
-        headerContentPinnable="true"
-        selectedSection="paymentSubSection"
-        useIconTabBar="true"
-        upperCaseAnchorBar="false"
-            >
+            <ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="false" preserveHeaderStateOnScroll="true" alwaysShowContentHeader="true" headerContentPinnable="true" selectedSection="paymentSubSection" useIconTabBar="true" upperCaseAnchorBar="false">
                 <headerContent>
                     <!-- File Uploader Section - Responsive -->
-                    <m:Panel headerText="File Upload" >
+                    <m:Panel headerText="File Upload">
                         <m:content>
+                            <m:ComboBox id="comboBoxId" selectedKey="" width="300px">
+                                <core:Item key="oData V2" text="oData V2" />
+                                <core:Item key="oData V4" text="oData V4" />
+                            </m:ComboBox>
+
+                            <m:HBox >
+                                <m:TextArea width="100%" rows="5" cols="37" id="queryInput" placeholder="Enter OData query here..." />
+                                 <m:Button text="Search" press=".onSearch" /> 
+
+                            </m:HBox>
+
+
                             <!-- Responsive layout that adapts to screen size -->
-                            <m:FlexBox 
-                                direction="Row" 
-                                wrap="Wrap" 
-                                alignItems="Center" 
-                                justifyContent="Start"
-                                class="sapUiSmallMargin">
-                                <m:FlexBox 
-                                    direction="Column" 
-                                    class="sapUiSmallMarginEnd sapUiSmallMarginBottom"
-                                    width="auto">
-                                    <unified:FileUploader
-                                        id="fileUploader"
-                                        name="myFileUpload"
-                                        uploadUrl="upload/"
-                                         change="onFileChange"
-                                        tooltip="Upload your file"
-                                        buttonText="Upload"
-                                        fileType="xlsx,xls"
-                                        maximumFileSize="10"
-                                        width="100%"/>
+                            <!-- <m:FlexBox direction="Row" wrap="Wrap" alignItems="Center" justifyContent="Start" class="sapUiSmallMargin">
+                                <m:FlexBox direction="Column" class="sapUiSmallMarginEnd sapUiSmallMarginBottom" width="auto">
+                                    <unified:FileUploader id="fileUploader" name="myFileUpload" uploadUrl="upload/" change="onFileChange" tooltip="Upload your file" buttonText="Upload" fileType="xlsx,xls" maximumFileSize="10" width="100%"/>
                                 </m:FlexBox>
                                 
-                            </m:FlexBox>
+                            </m:FlexBox> -->
                             <!-- Status message -->
-                            <!-- <m:MessageStrip 
-                                id="uploadMessageStrip"
-                                text="Please select a file to upload (Max size: 10MB)"
-                                type="Information"
-                                showIcon="true"
-                                class="sapUiSmallMargin"/> -->
+                            <!-- <m:MessageStrip id="uploadMessageStrip" text="Please select a file to upload (Max size: 10MB)" type="Information" showIcon="true" class="sapUiSmallMargin"/> -->
                         </m:content>
                     </m:Panel>
                 </headerContent>
 
                 <sections>
-                    <ObjectPageSection
-                        titleUppercase="false"
-                        id="idOPSRequestCategory"
-                        title="Excel Data"
-                    >
+                    <ObjectPageSection titleUppercase="false" id="idOPSRequestCategory" title="Excel Data">
                         <subSections>
-                            <ObjectPageSubSection
-                                id="idOPSSRequestCategory"
-                                titleUppercase="false"
-                            >
+                            <ObjectPageSubSection id="idOPSSRequestCategory" titleUppercase="false">
                                 <blocks>
-                                    <core:Fragment
-                                        fragmentName="com.stef.excelupload.excelupload.view.Data"
-                                        type="XML"
-                                    />
+                                    <core:Fragment fragmentName="com.stef.excelupload.excelupload.view.Data" type="XML" />
                                 </blocks>
                             </ObjectPageSubSection>
                         </subSections>
                     </ObjectPageSection>
-                    <ObjectPageSection
-                        titleUppercase="false"
-                        id="idOPSrequestType"
-                        title="Configurations"
-                    >
+                    <ObjectPageSection titleUppercase="false" id="idOPSrequestType" title="Configurations">
                         <subSections>
-                            <ObjectPageSubSection
-                                id="idOPSSrequestType"
-                                titleUppercase="false"
-                            >
+                            <ObjectPageSubSection id="idOPSSrequestType" titleUppercase="false">
                                 <blocks>
-                                    <core:Fragment
-                                        fragmentName="com.stef.excelupload.excelupload.view.Configurations"
-                                        type="XML"
-                                    />
+                                    <core:Fragment fragmentName="com.stef.excelupload.excelupload.view.Configurations" type="XML" />
                                 </blocks>
                             </ObjectPageSubSection>
                         </subSections>
@@ -110,7 +62,7 @@
                 </sections>
             </ObjectPageLayout>
         </m:content>
-      
+
     </m:Page>
 
 
@@ -125,13 +77,7 @@
                        
                         <Panel headerText="Upload Excel File" class="sapUiResponsiveMargin">
                             <content>
-                                <unified:FileUploader 
-                                    id="fileUploader"
-                                    buttonText="Choose Excel File"
-                                    tooltip="Upload Excel file"
-                                    fileType="xlsx,xls"
-                                    change="onFileChange"
-                                    class="sapUiMediumMargin"/>
+                                <unified:FileUploader id="fileUploader" buttonText="Choose Excel File" tooltip="Upload Excel file" fileType="xlsx,xls" change="onFileChange" class="sapUiMediumMargin"/>
                                 <Text text="Supported formats: .xlsx, .xls" class="sapUiTinyMargin"/>
                             </content>
                         </Panel>
@@ -141,13 +87,7 @@
                         
                             <content>
                               <List mode="MultiSelect" items="{/excelData}">
-    <StandardListItem 
-        title="{parts: [{path: '/columns/0/header'}, {path: 'col0'}], formatter: '.formatTitle'}"
-        description="{parts: [{path: '/columns/1/header'}, {path: 'col1'}], formatter: '.formatTitle'}"
-        info="{parts: [{path: '/columns/2/header'}, {path: 'col2'}], formatter: '.formatTitle'}"
-        press=".onRowItemPress"
-        type="Active"
-        />
+    <StandardListItem title="{parts: [{path: '/columns/0/header'}, {path: 'col0'}], formatter: '.formatTitle'}" description="{parts: [{path: '/columns/1/header'}, {path: 'col1'}], formatter: '.formatTitle'}" info="{parts: [{path: '/columns/2/header'}, {path: 'col2'}], formatter: '.formatTitle'}" press=".onRowItemPress" type="Active" />
 </List>
 
 
@@ -163,23 +103,16 @@
             <Page title="Row Details">
              <headerContent>
            
-            <Button icon="sap-icon://full-screen" tooltip="Maximize"
-                press=".onMaximize" />
+            <Button icon="sap-icon://full-screen" tooltip="Maximize" press=".onMaximize" />
 
            
-            <Button icon="sap-icon://decline" tooltip="Close"
-                press=".onClose" />
+            <Button icon="sap-icon://decline" tooltip="Close" press=".onClose" />
         </headerContent>
                 <content>
                     <VBox class="sapUiMediumMargin">
                         <Panel headerText="Row Details">
                             <content>
-                                <form:SimpleForm
-                                    id="detailForm"
-                                    editable="false"
-                                    layout="ResponsiveGridLayout"
-                                    columnsM="1"
-                                    columnsL="2">
+                                <form:SimpleForm id="detailForm" editable="false" layout="ResponsiveGridLayout" columnsM="1" columnsL="2">
                                    
                                 </form:SimpleForm>
                             </content>
